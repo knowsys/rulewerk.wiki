@@ -1,4 +1,6 @@
-A Java library for [VLog](https://github.com/karmaresearch/vlog) rule engine 
+A Java library for [VLog](https://github.com/karmaresearch/vlog) rule engine.
+
+
 
 ### Features
 * Existential rule reasoning support using an optimised version of the restricted
