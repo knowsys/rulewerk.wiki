@@ -27,7 +27,7 @@ rdfs:subClassOf
 A valid RLS program is composed by at most one base declaration at the beginning of the file, zero or more prefix declarations, zero or more source declarations, and zero or more statement declarations, in that order.
 
 ```
-PROGRAM ::= BASE? PREFIX* SOURCE* STATEMENT*
+PROGRAM          ::= BASE? PREFIX* SOURCE* STATEMENT*
 ```
 
 ### Base Declaration
@@ -57,28 +57,18 @@ Example 2: The following are valid prefix declarations
 A statement declaration can be a fact or a rule.
 
 ```
-STATEMENT ::= FACT | RULE
+STATEMENT        ::= FACT | RULE
 ```
 
 ### FACT
-Ground atom.
+A FACT is composed by a PREDICATENAME and a list of one or more GROUNDTERMs. A PREDICATENAME can be an IRI or a PREDNAME. A PREDNAME is any alphanumeric character that starts with a letter. A GROUNDTERM is a IRI, NumericLiteral, or RDFLiteral.
 
 ```
-FACT ::= PREDICATENAME '(' GROUNDTERMS ')' '.'
-```
-#### PREDICATENAME
-A PREDICATENAME can be an IRI or a PREDNAME. A PREDNAME is any alphanumeric character that starts with a letter.
-
-```
-PREDICATENAME ::= IRI | PREDNAME
-PREDNAME ::= [a-zA-Z][a-zA-Z0-9]\*
-```
-#### GROUNDTERMS
-One or more comma separated GROUNDTERMs. A GROUNDTERM is a IRI, NumericLiteral, or RDFLiteral.
-
-```
-GROUNDTERMS ::= GROUNDTERM (',' GROUNDTERM)*
-GROUNDTERM ::= IRI | NumericLiteral | RDFLiteral
+FACT             ::= PREDICATENAME '(' GROUNDTERMS ')' '.'
+PREDICATENAME    ::= IRI | PREDNAME
+PREDNAME         ::= [a-zA-Z][a-zA-Z0-9]*
+GROUNDTERMS      ::= GROUNDTERM (',' GROUNDTERM)*
+GROUNDTERM       ::= IRI | NumericLiteral | RDFLiteral
 ```
 
 Example 3: The following are valid facts
@@ -88,11 +78,7 @@ doidId("DOID:162") .
 ```
 
 
-
-
-
-
-### (Existential) Rule declaration
+### (Existential) Rule
 An existential rule is a Datalog rule with zero or more existentially quantified variables in the head. The head of the rule
 
 We support negated atoms in the body.
