@@ -71,10 +71,10 @@ PREDNAME ::= [a-zA-Z][a-zA-Z0-9]\*
 ```
 
 #### GROUNDTERMS
-One or more GROUNDTERMs. A GROUNDTERM is a IRI, NumericLiteral, or RDFLiteral.
+One or more comma separated GROUNDTERMs A GROUNDTERM is a IRI, NumericLiteral, or RDFLiteral.
 
 ```
-GROUNDTERM ::= GROUNDTERM GROUNDTERM\*
+GROUNDTERMS ::= GROUNDTERM (',' GROUNDTERM)*
 GROUNDTERM ::= IRI | NumericLiteral | RDFLiteral
 ```
 
@@ -86,5 +86,4 @@ An existential rule is a Datalog rule with zero or more existentially quantified
 ```
 RULE ::= HEAD ':-' BODY '.'
 ```
-Where
-
+TODO
