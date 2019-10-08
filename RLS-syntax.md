@@ -20,7 +20,7 @@ rdfs:subClassOf
 A valid RLS program is composed by at most one base declaration at the begining of the file, zero or more prefix declarations, zero or more source declarations, and zero or more statement declarations, in that order.
 
 ```
-PROGRAM ::= BASE? PREFIX\* SOURCE\* STATEMENT\*
+PROGRAM ::= BASE? PREFIX* SOURCE* STATEMENT*
 ```
 
 ### Base Declaration
