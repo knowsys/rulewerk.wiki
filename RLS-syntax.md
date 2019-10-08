@@ -64,15 +64,6 @@ Ground atom.
 ```
 FACT ::= PREDICATENAME '(' GROUNDTERMS ')' '.'
 ```
-
-Example 3: The following are valid facts
-```
-location(germany,europe).
-
-@prefix wdqs: <https://query.wikidata.org/> .
-```
-
-
 #### PREDICATENAME
 A PREDICATENAME can be an IRI or a PREDNAME. A PREDNAME is any alphanumeric character that starts with a letter.
 
@@ -80,7 +71,6 @@ A PREDICATENAME can be an IRI or a PREDNAME. A PREDNAME is any alphanumeric char
 PREDICATENAME ::= IRI | PREDNAME
 PREDNAME ::= [a-zA-Z][a-zA-Z0-9]\*
 ```
-
 #### GROUNDTERMS
 One or more comma separated GROUNDTERMs A GROUNDTERM is a IRI, NumericLiteral, or RDFLiteral.
 
@@ -88,6 +78,15 @@ One or more comma separated GROUNDTERMs A GROUNDTERM is a IRI, NumericLiteral, o
 GROUNDTERMS ::= GROUNDTERM (',' GROUNDTERM)*
 GROUNDTERM ::= IRI | NumericLiteral | RDFLiteral
 ```
+
+Example 3: The following are valid facts
+```
+location(germany,europe) .
+doidId("DOID:162") .
+```
+
+
+
 
 
 
