@@ -1,15 +1,20 @@
+## Introduction
+RLS (abbreviation for rules) is a language for representing existential rules, and facts.
+
+This document defines a textual RLS syntax, which is used as (one) input format in VLog4j.
+
 ## Preliminaries
 
+### Preliminaries from Logic
+Term, Variable, (Ground) Term, (Ground) Atom, (we avoid the word Literal to avoid confusion with RDFLiterals), Fact, and Rule are defined as usual. We refer the user to the books [Foundations of Databases](http://webdam.inria.fr/Alice/), and  [Logic for Computer Science](https://dl.acm.org/citation.cfm?id=2842838) for standard definitions and semantics.
+
+### Preliminaries from the Semantic Web
 We use [IRIREF](https://www.w3.org/TR/turtle/#grammar-production-IRIREF) (without [UCHAR](https://www.w3.org/TR/turtle/#grammar-production-UCHAR) characters at the moment), [PrefixedName](https://www.w3.org/TR/turtle/#grammar-production-PrefixedName), and [PNAME_NS](https://www.w3.org/TR/turtle/#grammar-production-PNAME_NS) definitions from [RDF Turtle 1.1](https://www.w3.org/TR/turtle). Note that these correspond to [IRI_REF](https://www.w3.org/TR/rdf-sparql-query/#rIRI_REF), [PrefixedName](https://www.w3.org/TR/rdf-sparql-query/#rPrefixedName), and [PNAME_NS](https://www.w3.org/TR/rdf-sparql-query/#rPNAME_NS) from [SPARQL Query Language for RDF](https://www.w3.org/TR/rdf-sparql-query/) respectively. PrefixedNames are resolved following the [Internationalized Resource Identifiers (IRIs)](https://www.ietf.org/rfc/rfc3987.txt) protocol.
 
-
 An IRI is an IRIREF or a PrefixedName
-
 ```
 IRI ::= IRIREF | PrefixedName
 ```
-
-
 
 Example 1: The following are valid iris
 ```
@@ -19,23 +24,20 @@ rdfs:subClassOf
 ```
 
 ## RLS program
-A valid RLS program is composed by at most one base declaration at the begining of the file, zero or more prefix declarations, zero or more source declarations, and zero or more statement declarations, in that order.
+A valid RLS program is composed by at most one base declaration at the beginning of the file, zero or more prefix declarations, zero or more source declarations, and zero or more statement declarations, in that order.
 
 ```
 PROGRAM ::= BASE? PREFIX* SOURCE* STATEMENT*
 ```
 
 ### Base Declaration
-Base declarations can occur at most once at the beginning of the document using the keyword **@base**. Please note the *dot* at the end of the declaration.
-
+Base declarations can occur at most once at the beginning of the document using the keyword **@base**. Please note the *dot* at the end of the declaration. More than once base declaration will result in a parser error.
 ```
 base ::= '@base' IRIREF '.'
 ```
-More than once base declaration will result in a parser error.
 
 ## Prefix Declarations
-Prefix declarations ocurr after base declaration if defined, and before source declarations and statement declarations. They use the keyword **@prefix**.
-
+Prefix declarations occur after base declaration if defined, and before source declarations and statement declarations. They use the keyword **@prefix**. Using the same PNAME_NS more than once will result in a parser error.
 ```
 prefix ::= '@prefix' PNAME_NS?':' IRIREF '.'
 ```
@@ -46,7 +48,7 @@ Example 2: The following are valid prefix declarations
 @prefix wdqs: <https://query.wikidata.org/> .
 ```
 
-More than once prefix declaration using the same prefix will result in a parser error.
+
 
 ## Source declarations
 * TODO
@@ -72,7 +74,7 @@ PREDICATENAME ::= IRI | PREDNAME
 PREDNAME ::= [a-zA-Z][a-zA-Z0-9]\*
 ```
 #### GROUNDTERMS
-One or more comma separated GROUNDTERMs A GROUNDTERM is a IRI, NumericLiteral, or RDFLiteral.
+One or more comma separated GROUNDTERMs. A GROUNDTERM is a IRI, NumericLiteral, or RDFLiteral.
 
 ```
 GROUNDTERMS ::= GROUNDTERM (',' GROUNDTERM)*
@@ -91,7 +93,9 @@ doidId("DOID:162") .
 
 
 ### (Existential) Rule declaration
-An existential rule is a Datalog rule with zero or more existentially quantified variables in the head. We support negated atoms in the body.
+An existential rule is a Datalog rule with zero or more existentially quantified variables in the head. The head of the rule
+
+We support negated atoms in the body.
 
 ```
 RULE ::= HEAD ':-' BODY '.'
