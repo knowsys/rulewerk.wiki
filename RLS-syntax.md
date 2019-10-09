@@ -13,12 +13,12 @@ Term, (existential and universal) Variable, (Ground) Term, (Ground) Atom, (we av
 ### Preliminaries from the Semantic Web
 We use [IRIREF](https://www.w3.org/TR/turtle/#grammar-production-IRIREF) (without [UCHAR](https://www.w3.org/TR/turtle/#grammar-production-UCHAR) characters at the moment), [PrefixedName](https://www.w3.org/TR/turtle/#grammar-production-PrefixedName), and [PNAME_NS](https://www.w3.org/TR/turtle/#grammar-production-PNAME_NS) definitions from [RDF Turtle 1.1](https://www.w3.org/TR/turtle). Note that these correspond to [IRI_REF](https://www.w3.org/TR/rdf-sparql-query/#rIRI_REF), [PrefixedName](https://www.w3.org/TR/rdf-sparql-query/#rPrefixedName), and [PNAME_NS](https://www.w3.org/TR/rdf-sparql-query/#rPNAME_NS) from [SPARQL Query Language for RDF](https://www.w3.org/TR/rdf-sparql-query/) respectively. PrefixedNames are resolved following the [Internationalized Resource Identifiers (IRIs)](https://www.ietf.org/rfc/rfc3987.txt) protocol.
 
-An IRI is an IRIREF or a PrefixedName
+An ```IRI``` is an ```IRIREF``` or a ```PrefixedName```
 ```
 IRI                    ::= IRIREF | PrefixedName
 ```
 
-Example 1: The following are valid iris
+Example 1: The following are valid ```IRI```s
 ```
 <http://www.w3.org/2000/01/rdf-schema#>
 <https://query.wikidata.org/>
@@ -26,25 +26,25 @@ rdfs:subClassOf
 ```
 
 ## RLS program
-A valid RLS program is composed by at most one base declaration at the beginning of the file, zero or more prefix declarations, zero or more source declarations, and zero or more statement declarations, in that order.
+A valid RLS program is composed by at most one ```BASE``` declaration at the beginning of the file, zero or more ```PREFIX``` declarations, zero or more ```SOURCE``` declarations, and zero or more ```STATEMENT``` declarations, in that order.
 
 ```
 PROGRAM                ::= BASE? PREFIX* SOURCE* STATEMENT*
 ```
 
 ### Base Declaration
-Base declarations can occur at most once at the beginning of the document using the keyword **@base**. Please note the *dot* at the end of the declaration. More than once base declaration will result in ParsingErrors.
+```BASE``` declarations might  occur at most once at the beginning of the document using the keyword **@base**. Please note the *dot* at the end of the declaration. More than once base declaration will result in a ```ParserError```.
 ```
-base ::= '@base' IRIREF '.'
+BASE ::= '@base' IRIREF '.'
 ```
 
 ## Prefix Declarations
-Prefix declarations occur after base declaration if defined, and before source declarations and statement declarations. They use the keyword **@prefix**. Using the same PNAME_NS more than once will result in ParsingErrors.
+```PREFIX``` declarations might occur after ```BASE``` declaration and before ```SOURCE``` declarations and ```STATEMENT``` declarations. They use the keyword **@prefix**. Using the same PNAME_NS more than once will result in a ```ParserError```.
 ```
-prefix                 ::= '@prefix' PNAME_NS?':' IRIREF '.'
+PREFIX                 ::= '@prefix' PNAME_NS?':' IRIREF '.'
 ```
 
-Example 2: The following are valid prefix declarations
+Example 2: The following are valid ```PREFIX``` declarations
 ```
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix wdqs: <https://query.wikidata.org/> .
@@ -56,14 +56,14 @@ Example 2: The following are valid prefix declarations
 * TODO
 
 ## Statement declaration
-A statement declaration can be a fact or a rule.
+A ```STATEMENT``` declaration can be a ```FACT`` or a ```RULE```.
 
 ```
 STATEMENT              ::= FACT | RULE
 ```
 
 ### FACT
-A FACT is composed by a PREDICATENAME and a list of one or more GROUNDTERMs. A PREDICATENAME can be an IRI or a PREDNAME. A PREDNAME is any alphanumeric character that starts with a letter. A GROUNDTERM is a IRI, NumericLiteral, or RDFLiteral.
+A ```FACT``` is composed by a ```PREDICATENAME``` and a list of one or more ```GROUNDTERM```s. A ```PREDICATENAME``` can be an ```IRI``` or a ```PREDNAME```. A ```PREDNAME``` is any alphanumeric character that starts with a letter. A ```GROUNDTERM``` is a ```IRI```, ```NumericLiteral```, or ```RDFLiteral```
 
 ```
 FACT                   ::= PREDICATENAME '(' GROUNDTERMS ')' '.'
@@ -81,7 +81,11 @@ doidId("DOID:162") .
 
 
 ### (Existential) Rule
-A RULE is composed by a non-empty HEAD and a non-empty BODY. The HEAD is a comma separated list of POSITIVEATOMS, while the BODY is a comma separated list of ATOMS. An ATOM is a POSITIVEATOM or a NEGATIVEATOM. A NEGATIVEATOM is a POSITIVEATOM that is preceded by a '~'. A POSITIVEATOM is composed by a PREDICATENAME (the same as before) and a comma separated list of at least one TERM. TERMs are GROUNDTERMs or VARIABLEs. A VARIABLE can be (1) an EXISTENTIALVARIABLE, VARNAME preceded by '!', or (2) an UNIVERSALVARIABLE, VARNAME preceded by a '?'. A VARNAME is any alphanumeric character that starts with a letter. 
+A ```RULE``` is composed by a non-empty comma separated list of ```POSITIVEATOM```s, called ```HEAD```; an *arrow* depicted as ```:-``` ; a non-empty comma separated list of ```ATOM```s, called ```BODY```; and a *dot*.
+
+An ```ATOM``` is a ```POSITIVEATOM``` or a ```NEGATIVEATOM```. A ```NEGATIVEATOM``` is a ```POSITIVEATOM``` preceded by a ```~```.
+
+A ```POSITIVEATOM``` is composed by a ```PREDICATENAME``` and a non-empty comma separated list of ```TERM```s. ```TERM```s can be ```GROUNDTERM```s or ```VARIABLE```s. A ```VARIABLE``` can be (1) an ```EXISTENTIALVARIABLE```, i.e. a ```VARNAME``` preceded by ```!```, or (2) an ```UNIVERSALVARIABLE```, i.e. a ```VARNAME``` preceded by a ```?```. A ```VARNAME``` is any alphanumeric character that starts with a letter. 
 
 
 ```
@@ -106,11 +110,11 @@ locatedIn(?X,?Z) :- locatedIn(?X,?Y), locatedIn(?Y,?Z) .
 address(?Uni, ?Street, ?ZIP, ?City) :- streetAddress(?Uni, ?Street, ?ZIP, ?CityName), zipLocation(?ZIP, ?City) .
 ```
 
-The scope of a VARNAME is the rule where it appears.
-A VARNAME can be EXISTENTIALVARIABLE XOR UNIVERSALVARIABLE in the rule.
-EXISTENTIALVARIABLE can occur only in the HEAD.
-Multiple occurences of the same VARNAME are allowed only if they follow the previous criteria.
-Other cases will result in ParsingErrors.
+The scope of a ```VARNAME``` is the rule where it appears.
+A ```VARNAME``` can be ```EXISTENTIALVARIABLE``` XOR ```UNIVERSALVARIABLE``` in the rule.
+```EXISTENTIALVARIABLE``` can occur only in the ```HEAD```.
+Multiple occurrences of the same ```VARNAME``` are allowed only if they follow the previous criteria.
+Other cases will result in a ```ParserError```.
 
 Example 5: The following are NOT valid rules
 ```
