@@ -2,10 +2,6 @@ In this page we describe the rule syntax implemented in VLog4j in six examples f
 
 See also:
 * Some [basic examples](https://github.com/knowsys/vlog4j/wiki/VLog4j-rule-syntax---Basic-examples) on our rule syntax.
-* [VLog4j rule syntax by examples](https://github.com/knowsys/vlog4j/wiki/VLog4j-rule-syntax-by-examples), where we describe our [Doid Example](https://github.com/knowsys/vlog4j/blob/master/vlog4j-examples/src/main/data/input/doid.rls) in detail.
-
-See also:
-* Some [basic examples](https://github.com/knowsys/vlog4j/wiki/VLog4j-rule-syntax---Basic-examples) on our rule syntax.
 * The [VLog4j rule syntax grammar](https://github.com/knowsys/vlog4j/wiki/VLog4j-rule-syntax-grammar)
 
 -----
