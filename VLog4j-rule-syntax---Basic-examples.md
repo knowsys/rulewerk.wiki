@@ -3,6 +3,10 @@ Motivation:
 * People hard used upper case letters to differentiate variables from ground terms
 * We believe that '!' and '?' can be used instead of uppercase letters to represent existentially and universally quantified variables respectively.
 
+See also:
+* [VLog4j rule syntax by examples](https://github.com/knowsys/vlog4j/wiki/VLog4j-rule-syntax-by-examples), where we describe our [Doid Example](https://github.com/knowsys/vlog4j/blob/master/vlog4j-examples/src/main/data/input/doid.rls) in detail.
+* The [VLog4j rule syntax grammar](https://github.com/knowsys/vlog4j/wiki/VLog4j-rule-syntax-grammar)
+
 -----
 
 Example 1. Symmetric transitive closure: Let `G` be a binary predicate. The next code computes the symmetric transitive closure of `G`.
