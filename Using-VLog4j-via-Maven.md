@@ -1,1 +1,1 @@
-Project https://github.com/knowsys/vlog4j-example shows a simple example of how VLog4j can be used via Maven.
+Project [vlog4j-example](https://github.com/knowsys/vlog4j-example) shows a simple example of how VLog4j can be used via Maven.
