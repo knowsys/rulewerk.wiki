@@ -2,6 +2,11 @@
 
 This document defines a textual rule syntax, which is used as (one) input format in VLog4j to represent data sources, rules, and facts.
 
+See also:
+* Some [basic examples](...) on our rule syntax.
+* VLog4j rule syntax by examples, where we describe our [Doid Example](https://github.com/knowsys/vlog4j/blob/master/vlog4j-examples/src/main/data/input/doid.rls) in detail.
+
+
 ### Preliminaries from Logic
 Term, (existential and universal) Variable, (Ground) Term, (Ground) Atom, (we avoid the word Literal to avoid confusion with RDFLiterals), Fact, and Rule are defined as usual. We refer the user to the books [Foundations of Databases](http://webdam.inria.fr/Alice/), and  [Logic for Computer Science](https://dl.acm.org/citation.cfm?id=2842838) for standard definitions and semantics.
 
@@ -33,7 +38,17 @@ PREFIX                 ::= '@prefix' PNAME_NS?':' IRIREF '.'
 ```
 
 #### Source declarations
-* TODO
+Source declarations are used to declare in a simple and compact way different data sources in VLog4j.
+```
+SOURCE ::= '@source' PREDICATENAME(INTEGER): DATASOURCE '.'
+INTEGER ::= [1-9][0-9]*
+DATASOURCE ::= CSVFILEDATASOURCE | RDFFILEDATASOURCE | SPARQLQUERYRESULTDATASOURCE
+CSVFILEDATASOURCE ::= 'load-csv' ( STRING )
+RDFFILEDATASOURCE ::='load-rdf' ( STRING )
+SPARQLQUERYRESULTDATASOURCE ::= 'sparql'(IRI, STRING, STRING)
+```
+Please note that `STRING` references to the [string production rule](https://www.w3.org/TR/turtle/#grammar-production-String) from turtle. It is used as filename in `CSVFILEDATASOURCE` and `RDFFILEDATASOURCE` declarations, while it is used as a list of variables and a path query in `SPARQLQUERYRESULTDATASOURCE`
+
 
 #### Statement declaration
 A ```STATEMENT``` declaration can be a ```FACT`` or a ```RULE```.
