@@ -17,8 +17,8 @@ Let's assume that we have a directory called `doid-example` where we store (1) o
 ```
 $ mkdir doid-example
 $ cd doid-example
-$ wget https://github.com/knowsys/vlog4j/blob/master/vlog4j-examples/src/main/data/input/doid.nt.gz
-$ wget https://github.com/knowsys/vlog4j/blob/master/vlog4j-examples/src/main/data/input/doid.rls
+$ wget https://raw.githubusercontent.com/knowsys/vlog4j/master/vlog4j-examples/src/main/data/input/doid.nt.gz
+$ wget https://raw.githubusercontent.com/knowsys/vlog4j/master/vlog4j-examples/src/main/data/input/doid.rls
 $ cp your-vlog4j-path/vlog4j-client/target/standalone-vlog4j-client-0.5.0-SNAPSHOT.jar ~/doid-example/vlog4j.jar
 ```
 **Please note** that `your-vlog4j-path` needs to be replaced with the correct path
@@ -33,4 +33,7 @@ After executing the previous commands, the doid-example folder should looks like
 0 directories, 3 files
 ```
 ### Running VLog4j command line tool
-We can run `vlogj4.jar` by calling `java -jar vlog4j.jar`
+
+The following code executes the doid example 
+
+We can run `vlogj4.jar` by calling `java -jar vlog4j.jar` and then follow the following instructions.
