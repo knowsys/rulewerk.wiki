@@ -1,1 +1,1 @@
-Project [vlog4j-example](https://github.com/knowsys/vlog4j-example) shows a simple example of how VLog4j can be used via Maven.
+Project [vlog4j-example](https://github.com/knowsys/vlog4j-example) shows a simple example of how VLog4j can be used via Maven. It is a skeleton projects that includes dependencies to all VLog4j modules in its `pom.xml` file. In order to use VLog4j, you simply need to extend this project with your own code.
