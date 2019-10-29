@@ -1,12 +1,34 @@
-A Java library for [VLog](https://github.com/karmaresearch/vlog) rule engine.
+VLog4j is a toolkit for using rules for knowledge modelling, data integration, and declarative computing.
+It integrates the rule engine [VLog](https://github.com/karmaresearch/vlog) with many high-level features for knowledge base management and rule manipulation.
 
+### Usage
 
+VLog4j can be used in two ways:
+* As a [Java library](https://github.com/knowsys/vlog4j/wiki/Using-VLog4j-via-Maven) in your own programming projects
+* As a [stand-alone client](https://github.com/knowsys/vlog4j/wiki/VLog4j-standalone-client) application (experimental)
 
-### Features
-* Existential rule reasoning support using an optimised version of the restricted
-and skolem chase algorithms.
-* Support for *stratified negation*, allowing negated atoms in rule bodies.
-* Translation of OWL and RDFS ontologies into equivalent rule and fact sets.
-* Integration with the [Graal rule library](https://graphik-team.github.io/graal/) and its data structures (e.g., existential rules, facts, and queries). This includes support for loading rules in Graal’s DLGP syntax.
-* Methods for static analysis of rule sets, e.g., to verify the termination of reasoning over sets of existential rules using *acyclicity notions*.
-* A data federation layer to integrate – seamlessly and on demand – data from many sources, including various database management systems, file formats, SPARQL endpoints, and data provided from Java programs.
+### Rule language
+
+The rule language supported by VLog4j is an extension of Datalog rule with several useful features:
+* Stratified (i.e., non-recursive) negation
+* Existential quantifiers in rule heads (value invention)
+* Diverse data sources, including dynamic integration of results from SPARQL endpoints
+
+VLog4j provides reasoning and query answering capabilities for this language.
+
+### Data integration
+
+Rules and facts can be loaded from a variety of sources:
+* The native **RLS syntax** of VLog4j supports the definition of rules, facts, and external data sources
+* Knowledge bases in the **DLGP format** of the [Graal rule library](https://graphik-team.github.io/graal/) can be loaded
+* VLog4j can convert many **OWL ontologies** into equivalent rules, e.g., for query answering over OWL
+* Data can be retrieved from **RDF** and **CSV** files
+* Data can be obtained via the **SPARQL query language** from local or remote graph databases
+* Data can be defined programmatically in Java
+
+### Further features
+
+VLog4j provides a full-fledged Java API for working with rules, including features for analysis and manipulation of knowledge bases.
+* Loading, manipulating, and serialising of rules, facts, and data sources
+* Query answering and export of inferences to files
+* Static analysis of rule sets (e.g., for checking *acyclicity* conditions, which guarantee the termination of materialisation-based reasoning).
