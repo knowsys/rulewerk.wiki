@@ -1,4 +1,28 @@
-VLog4j standalone client is a command line tool that executes full materialization of a knowledge base, using just our [rule syntax](https://github.com/knowsys/vlog4j/wiki/VLog4j-rule-syntax-grammar).
+### Features
+VLog4j standalone client is a command line tool that executes full materialization of a knowledge base, using just our [rule syntax](https://github.com/knowsys/vlog4j/wiki/VLog4j-rule-syntax-grammar)
+
+Given a program and one or more queries, VLog4j standalone client can:
+* print the query result (or only its size) in the standard output.
+* save the query results into a directory.
+
+Required parameters:
+* `--rule-file=<ruleFiles>`: a rule program
+* `--query=<queryStrings>`: a query, or set of queries specified one by one. ([examples](https://github.com/knowsys/vlog4j/wiki/VLog4j-rule-syntax-by-examples))
+
+Optional parameters:
+* `--chase-algorithm=<chaseAlgorithm>`: Chase algorithm. RESTRICTED_CHASE (default) or SKOLEM_CHASE.
+* `--log-file=<logFile>`: Log file of VLog (c++ library). VLog will log to the default system output by default.
+* `--log-level=<logLevel>`: Log level of VLog (c++ library). One of: DEBUG, INFO, WARNING (default), ERROR.
+* `--output-query-result-directory=<outputQueryResultDirectory>`: Directory to store the model. Used only if `--save-query-results` is true. "query-results" by default.
+* `--print-complete-query-result`: Boolean. If true, Vlog4jClient will print the query results in stdout. False by default.
+* `--print-query-result-size`: Boolean. If true, Vlog4jClient will print the size of the query result. True by default.
+* `--query=<queryStrings>`: Positive not-ground Literals to query after materialization in [RLS syntax](https://github.com/knowsys/vlog4j/wiki/VLog4j-rule-syntax-grammar)
+* `--rule-file=<ruleFiles>`: Rule file(s) in rls syntax
+* `--save-query-results`: Boolean. If true, Vlog4jClient will save the query result into `--output-query-result-directory`. False by default
+* `--timeout=<timeout>`: Timeout in seconds. Infinite by default
+
+
+
 
 ### Compilation
 
