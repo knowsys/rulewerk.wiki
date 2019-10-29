@@ -3,7 +3,6 @@
 This document defines a textual rule syntax, which is used as (one) input format in VLog4j to represent data sources, rules, and facts.
 
 See also:
-* Some [basic examples](https://github.com/knowsys/vlog4j/wiki/VLog4j-rule-syntax---Basic-examples) on our rule syntax.
 * [VLog4j rule syntax by examples](https://github.com/knowsys/vlog4j/wiki/VLog4j-rule-syntax-by-examples), where we describe our [Doid Example](https://github.com/knowsys/vlog4j/blob/master/vlog4j-examples/src/main/data/input/doid.rls) in detail.
 
 
