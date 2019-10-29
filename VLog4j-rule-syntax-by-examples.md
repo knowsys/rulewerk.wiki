@@ -1,4 +1,4 @@
-In this page we describe the rule syntax implemented in VLog4j in six examples from our [Doid Example](https://github.com/knowsys/vlog4j/blob/master/vlog4j-examples/src/main/data/input/doid.rls).
+In this page we describe the rule syntax implemented in VLog4j in six examples that conform our [Doid Example](https://github.com/knowsys/vlog4j/blob/master/vlog4j-examples/src/main/data/input/doid.rls).
 
 See also:
 * The [VLog4j rule syntax grammar](https://github.com/knowsys/vlog4j/wiki/VLog4j-rule-syntax-grammar)
