@@ -7,7 +7,7 @@ Given a program and one or more queries, VLog4j standalone client can:
 
 Required parameters:
 * `--rule-file=<ruleFiles>`: a rule program
-* `--query=<queryStrings>`: a query, or set of queries specified one by one. ([examples](https://github.com/knowsys/vlog4j/wiki/VLog4j-rule-syntax-by-examples))
+* `--query=<queryStrings>`: a query, or set of queries specified one by one ([examples](https://github.com/knowsys/vlog4j/wiki/VLog4j-rule-syntax-by-examples))
 
 Optional parameters:
 * `--chase-algorithm=<chaseAlgorithm>`: Chase algorithm. RESTRICTED_CHASE (default) or SKOLEM_CHASE.
