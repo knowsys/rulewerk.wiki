@@ -1,5 +1,3 @@
-## Publications
-
 The main publication on VLog4j is:
 
 * David Carral, Irina Dragoste, Larry González, Ceriel Jacobs, Markus Krötzsch, Jacopo Urbani:
