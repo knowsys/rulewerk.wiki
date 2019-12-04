@@ -39,7 +39,7 @@ PREFIX                 ::= '@prefix' PNAME_NS?':' IRIREF '.'
 #### Source declarations
 Source declarations are used to declare in a simple and compact way different data sources in VLog4j.
 ```
-SOURCE ::= '@source' PREDICATENAME(INTEGER): DATASOURCE '.'
+SOURCE ::= '@source' PREDICATENAME[INTEGER]: DATASOURCE '.'
 INTEGER ::= [1-9][0-9]*
 DATASOURCE ::= CSVFILEDATASOURCE | RDFFILEDATASOURCE | SPARQLQUERYRESULTDATASOURCE
 CSVFILEDATASOURCE ::= 'load-csv' ( STRING )
@@ -72,7 +72,7 @@ A ```RULE``` is composed by a non-empty comma separated list of ```POSITIVEATOM`
 
 An ```ATOM``` is a ```POSITIVEATOM``` or a ```NEGATIVEATOM```. A ```NEGATIVEATOM``` is a ```POSITIVEATOM``` preceded by a ```~```.
 
-A ```POSITIVEATOM``` is composed by a ```PREDICATENAME``` and a non-empty comma separated list of ```TERM```s. ```TERM```s can be ```GROUNDTERM```s or ```VARIABLE```s. A ```VARIABLE``` can be (1) an ```EXISTENTIALVARIABLE```, i.e. a ```VARNAME``` preceded by ```!```, or (2) an ```UNIVERSALVARIABLE```, i.e. a ```VARNAME``` preceded by a ```?```. A ```VARNAME``` is any alphanumeric character that starts with a letter. 
+A ```POSITIVEATOM``` is composed by a ```PREDICATENAME``` and a non-empty comma separated list of ```TERM```s. ```TERM```s can be ```GROUNDTERM```s or ```VARIABLE```s. A ```VARIABLE``` can be (1) an ```EXISTENTIALVARIABLE```, i.e. a ```VARNAME``` preceded by ```!```, or (2) an ```UNIVERSALVARIABLE```, i.e. a ```VARNAME``` preceded by a ```?```. A ```VARNAME``` is any alphanumeric character that starts with a letter.
 
 
 ```

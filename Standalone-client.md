@@ -26,15 +26,13 @@ Optional parameters:
 
 ### Compilation
 
-After cloning or downloading the repository it is necessary to install the project with maven, and then install the `client` profile in the vlog4j-client module.
+After cloning or downloading the repository, the client jar may be build by invoking `mvn package` with the `client` profile:
 ```
 $ git clone https://github.com/knowsys/vlog4j.git
 $ cd vlog4j
-$ mvn install
-$ cd vlog4j-client
-$ mvn install -Pclient
+$ mvn package -Pclient
 ```
-This generates the file `target/standalone-vlog4j-client-0.5.0-SNAPSHOT.jar`
+This generates the file `vlog4j-client/target/standalone-vlog4j-client-0.5.0-SNAPSHOT.jar`
 
 ### Prepare the environment
 Let's assume that we have a directory called `doid-example` where we store (1) our VLog4j command line tool renamed to `vlog4j.jar`, (2) an RDF file, and a rule file in our [syntax](https://github.com/knowsys/vlog4j/wiki/VLog4j-rule-syntax-grammar).
@@ -77,13 +75,13 @@ Executing the chase ...
 Something went wrong. Please check the log file.Could not find doid
 ```
 
-This error is produced because the line 4 in file doid.rls contains a wrong relative path. To fix this issue, we need to replace the line 
+This error is produced because the line 4 in file doid.rls contains a wrong relative path. To fix this issue, we need to replace the line
 ```
-@source doidTriple(3): load-rdf("src/main/data/input/doid.nt.gz") .
+@source doidTriple[3]: load-rdf("src/main/data/input/doid.nt.gz") .
 ```
 with the line
 ```
-@source doidTriple(3): load-rdf("doid.nt.gz") .
+@source doidTriple[3]: load-rdf("doid.nt.gz") .
 ```
 
 After fixing the error, we can lunch the process again and see the results

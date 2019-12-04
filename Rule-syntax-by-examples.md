@@ -14,23 +14,23 @@ We can use `@base` and `@prefix` declarations in order to simplify rules and sou
 Please note:
 * `@base` can be used once at the beginning of the file
 * `@prefix` can be used after `@base` if defined
-* Prefix declarations, as `@source` declarations, and rules end with a *dot*. This allows us to write rules in multiple lines.
+* Prefix declarations, as `@source` declarations, and rules (including facts) end with a *dot*. This allows us to write rules in multiple lines.
 
 -----
 
 Example 2. `@source` declarations
 VLog and VLog4j can integrate multiple data sources. This is done in VLog4j through `@source` declarations
 ```
-@source doidTriple(3): load-rdf("src/main/data/input/doid.nt.gz") .
-@source diseaseId(2): sparql(wdqs:sparql, "disease,doid", "?disease wdt:P699 ?doid .") .
-@source recentDeaths(1): sparql(wdqs:sparql, "human", 
+@source doidTriple[3]: load-rdf("src/main/data/input/doid.nt.gz") .
+@source diseaseId[2]: sparql(wdqs:sparql, "disease,doid", "?disease wdt:P699 ?doid .") .
+@source recentDeaths[1]: sparql(wdqs:sparql, "human",
    '''?human wdt:P31 wd:Q5;
       wdt:P570 ?deathDate .
       FILTER (YEAR(?deathDate) = 2018)''') .
-@source recentDeathsCause(2): sparql(wdqs:sparql, "human,causeOfDeath", 
+@source recentDeathsCause[2]: sparql(wdqs:sparql, "human,causeOfDeath",
    '''?human wdt:P31 wd:Q5;
       wdt:P570 ?deathDate ;
-      wdt:P509 ?causeOfDeath . 
+      wdt:P509 ?causeOfDeath .
       FILTER (YEAR(?deathDate) = 2018)''') .
 ```
 Please note:
@@ -50,8 +50,8 @@ Vlog4j rule syntax differentiate universally from existentially quantified varia
 deathCause(?X, ?Z) :- recentDeathsCause(?X, ?Z) .
 deathCause(?X, !Z) :- recentDeaths(?X) .
 
-% Mark Wikidata diseases that have a DOID: 
-hasDoid(?X) :- diseaseId(?X, ?DoidId) . 
+% Mark Wikidata diseases that have a DOID:
+hasDoid(?X) :- diseaseId(?X, ?DoidId) .
 
 ```
 * Lines starting with an `%` are interpreted as comments.
@@ -105,4 +105,3 @@ humansWhoDiedOfNoncancer(?X) :- deathCause(?X, ?Y), ~hasDoid(?Y) .
 Please note:
 * We use the prefix `~` to indicate that a Literal is negated.
 * All variables in negated literals have to be bound. If a variable can not be bounded, then VLog and VLog4j throw an exception.
-
