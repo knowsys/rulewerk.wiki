@@ -1,5 +1,5 @@
 ### Features
-VLog4j standalone client is a command line tool that executes full materialization of a knowledge base, using just our [rule syntax](https://github.com/knowsys/vlog4j/wiki/VLog4j-rule-syntax-grammar)
+VLog4j standalone client is a command line tool that executes full materialization of a knowledge base, using just our [rule syntax](https://github.com/knowsys/vlog4j/wiki/Rule-syntax-grammar)
 
 Given a program and one or more queries, VLog4j standalone client can:
 * print the query result (or only its size) in the standard output.
@@ -7,7 +7,7 @@ Given a program and one or more queries, VLog4j standalone client can:
 
 Required parameters:
 * `--rule-file=<ruleFiles>`: a rule program
-* `--query=<queryStrings>`: a query, or set of queries specified one by one ([examples](https://github.com/knowsys/vlog4j/wiki/VLog4j-rule-syntax-by-examples))
+* `--query=<queryStrings>`: a query, or set of queries specified one by one ([examples](https://github.com/knowsys/vlog4j/wiki/Rule-syntax-by-examples))
 
 Optional parameters:
 * `--chase-algorithm=<chaseAlgorithm>`: Chase algorithm. RESTRICTED_CHASE (default) or SKOLEM_CHASE.
@@ -16,7 +16,7 @@ Optional parameters:
 * `--output-query-result-directory=<outputQueryResultDirectory>`: Directory to store the model. Used only if `--save-query-results` is true. "query-results" by default.
 * `--print-complete-query-result`: Boolean. If true, Vlog4jClient will print the query results in stdout. False by default.
 * `--print-query-result-size`: Boolean. If true, Vlog4jClient will print the size of the query result. True by default.
-* `--query=<queryStrings>`: Positive not-ground Literals to query after materialization in [RLS syntax](https://github.com/knowsys/vlog4j/wiki/VLog4j-rule-syntax-grammar)
+* `--query=<queryStrings>`: Positive not-ground Literals to query after materialization in [RLS syntax](https://github.com/knowsys/vlog4j/wiki/Rule-syntax-grammar)
 * `--rule-file=<ruleFiles>`: Rule file(s) in rls syntax
 * `--save-query-results`: Boolean. If true, Vlog4jClient will save the query result into `--output-query-result-directory`. False by default
 * `--timeout=<timeout>`: Timeout in seconds. Infinite by default
@@ -35,7 +35,7 @@ $ mvn package -Pclient
 This generates the file `vlog4j-client/target/standalone-vlog4j-client-0.5.0-SNAPSHOT.jar`
 
 ### Prepare the environment
-Let's assume that we have a directory called `doid-example` where we store (1) our VLog4j command line tool renamed to `vlog4j.jar`, (2) an RDF file, and a rule file in our [syntax](https://github.com/knowsys/vlog4j/wiki/VLog4j-rule-syntax-grammar).
+Let's assume that we have a directory called `doid-example` where we store (1) our VLog4j command line tool renamed to `vlog4j.jar`, (2) an RDF file, and a rule file in our [syntax](https://github.com/knowsys/vlog4j/wiki/Rule-syntax-grammar).
 ```
 $ mkdir doid-example
 $ cd doid-example
