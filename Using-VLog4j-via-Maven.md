@@ -1,8 +1,8 @@
 Project [vlog4j-example](https://github.com/knowsys/vlog4j-example) shows a simple example of how VLog4j can be used via Maven. It is a skeleton projects that includes dependencies to all VLog4j modules in its pom.xml file. In order to use VLog4j, you simply need to extend this project with your own code using Java 1.8 or above.
 
-The current release of VLog4j is version 0.4.0. This version number is declared inside `<properties></properties>` in the pom.xml file of project [vlog4j-example](https://github.com/knowsys/vlog4j-example):
+The current release of VLog4j is version 0.5.0. This version number is declared inside `<properties></properties>` in the pom.xml file of project [vlog4j-example](https://github.com/knowsys/vlog4j-example):
 ```
-<vlog4jVersion>0.4.0</vlog4jVersion>
+<vlog4jVersion>0.5.0</vlog4jVersion>
 ```
 
 The pom.xml file of project [vlog4j-example](https://github.com/knowsys/vlog4j-example) includes the following lines in its `<dependencies></dependencies>`:
