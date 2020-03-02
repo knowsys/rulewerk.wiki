@@ -1,24 +1,24 @@
 ### Features
-VLog4j standalone client is a command line tool that executes full materialization of a knowledge base, using just our [rule syntax](https://github.com/knowsys/vlog4j/wiki/Rule-syntax-grammar)
+Rulewerk standalone client is a command line tool that executes full materialization of a knowledge base, using just our [rule syntax](https://github.com/knowsys/rulewerk/wiki/Rule-syntax-grammar)
 
-Given a program and one or more queries, VLog4j standalone client can:
+Given a program and one or more queries, Rulewerk standalone client can:
 * print the query result (or only its size) in the standard output.
 * save the query results into a directory.
 
 Required parameters:
 * `--rule-file=<ruleFiles>`: a rule program
-* `--query=<queryStrings>`: a query, or set of queries specified one by one ([examples](https://github.com/knowsys/vlog4j/wiki/Rule-syntax-by-examples))
+* `--query=<queryStrings>`: a query, or set of queries specified one by one ([examples](https://github.com/knowsys/rulewerk/wiki/Rule-syntax-by-examples))
 
 Optional parameters:
 * `--chase-algorithm=<chaseAlgorithm>`: Chase algorithm. RESTRICTED_CHASE (default) or SKOLEM_CHASE.
 * `--log-file=<logFile>`: Log file of VLog (c++ library). VLog will log to the default system output by default.
 * `--log-level=<logLevel>`: Log level of VLog (c++ library). One of: DEBUG, INFO, WARNING (default), ERROR.
 * `--output-query-result-directory=<outputQueryResultDirectory>`: Directory to store the model. Used only if `--save-query-results` is true. "query-results" by default.
-* `--print-complete-query-result`: Boolean. If true, Vlog4jClient will print the query results in stdout. False by default.
-* `--print-query-result-size`: Boolean. If true, Vlog4jClient will print the size of the query result. True by default.
-* `--query=<queryStrings>`: Positive not-ground Literals to query after materialization in [RLS syntax](https://github.com/knowsys/vlog4j/wiki/Rule-syntax-grammar)
+* `--print-complete-query-result`: Boolean. If true, RulewerkClient will print the query results in stdout. False by default.
+* `--print-query-result-size`: Boolean. If true, RulewerkClient will print the size of the query result. True by default.
+* `--query=<queryStrings>`: Positive not-ground Literals to query after materialization in [RLS syntax](https://github.com/knowsys/rulewerk/wiki/Rule-syntax-grammar)
 * `--rule-file=<ruleFiles>`: Rule file(s) in rls syntax
-* `--save-query-results`: Boolean. If true, Vlog4jClient will save the query result into `--output-query-result-directory`. False by default
+* `--save-query-results`: Boolean. If true, RulewerkClient will save the query result into `--output-query-result-directory`. False by default
 * `--timeout=<timeout>`: Timeout in seconds. Infinite by default
 
 
@@ -28,37 +28,37 @@ Optional parameters:
 
 After cloning or downloading the repository, the client jar may be build by invoking `mvn package` with the `client` profile:
 ```
-$ git clone https://github.com/knowsys/vlog4j.git
-$ cd vlog4j
+$ git clone https://github.com/knowsys/rulewerk.git
+$ cd rulewerk
 $ mvn package -Pclient
 ```
-This generates the file `vlog4j-client/target/standalone-vlog4j-client-0.6.0-SNAPSHOT.jar`
+This generates the file `rulewerk-client/target/standalone-rulewerk-client-0.6.0-SNAPSHOT.jar`
 
 ### Prepare the environment
-Let's assume that we have a directory called `doid-example` where we store (1) our VLog4j command line tool renamed to `vlog4j.jar`, (2) an RDF file, and a rule file in our [syntax](https://github.com/knowsys/vlog4j/wiki/Rule-syntax-grammar).
+Let's assume that we have a directory called `doid-example` where we store (1) our Rulewerk command line tool renamed to `rulewerk.jar`, (2) an RDF file, and a rule file in our [syntax](https://github.com/knowsys/rulewerk/wiki/Rule-syntax-grammar).
 ```
 $ mkdir doid-example
 $ cd doid-example
-$ wget https://raw.githubusercontent.com/knowsys/vlog4j/master/vlog4j-examples/src/main/data/input/doid.nt.gz
-$ wget https://raw.githubusercontent.com/knowsys/vlog4j/master/vlog4j-examples/src/main/data/input/doid.rls
-$ cp your-vlog4j-path/vlog4j-client/target/standalone-vlog4j-client-0.6.0-SNAPSHOT.jar ~/doid-example/vlog4j.jar
+$ wget https://raw.githubusercontent.com/knowsys/rulewerk/master/rulewerk-examples/src/main/data/input/doid.nt.gz
+$ wget https://raw.githubusercontent.com/knowsys/rulewerk/master/rulewerk-examples/src/main/data/input/doid.rls
+$ cp your-rulewerk-path/rulewerk-client/target/standalone-rulewerk-client-0.6.0-SNAPSHOT.jar ~/doid-example/rulewerk.jar
 ```
-**Please note** that `your-vlog4j-path` needs to be replaced with the correct path
+**Please note** that `your-rulewerk-path` needs to be replaced with the correct path
 
 After executing the previous commands, the doid-example folder should looks like:
 ```
 .
 ├── doid.nt.gz
 ├── doid.rls
-└── vlog4j.jar
+└── rulewerk.jar
 
 0 directories, 3 files
 ```
-### Running VLog4j command line tool
+### Running Rulewerk command line tool
 
 The following code executes the Doid example, but it ends with an error that is solved bellow
 ```
-java -jar vlog4j.jar materialize --rule-file=doid.rls --query=humansWhoDiedOfCancer\(?X\) --query=humansWhoDiedOfNoncancer\(?X\)
+java -jar rulewerk.jar materialize --rule-file=doid.rls --query=humansWhoDiedOfCancer\(?X\) --query=humansWhoDiedOfNoncancer\(?X\)
 Configuration:
   --rule-file: doid.rls
   --query: humansWhoDiedOfCancer(?X)
@@ -86,7 +86,7 @@ with the line
 
 After fixing the error, we can lunch the process again and see the results
 ```
-$ java -jar vlog4j.jar materialize --rule-file=doid.rls --query=humansWhoDiedOfCancer\(?X\) --query=humansWhoDiedOfNoncancer\(?X\)
+$ java -jar rulewerk.jar materialize --rule-file=doid.rls --query=humansWhoDiedOfCancer\(?X\) --query=humansWhoDiedOfNoncancer\(?X\)
 Configuration:
   --rule-file: doid.rls
   --query: humansWhoDiedOfCancer(?X)
@@ -111,11 +111,11 @@ Process completed.
 Where we can see that according to [Wikidata](https://www.wikidata.org/), 586 humans died of cancer related issues during 2018.
 
 ### Getting help
-To see all the options available in the command line tool, just execute `java -jar vlog4j.jar materialize`
+To see all the options available in the command line tool, just execute `java -jar rulewerk.jar materialize`
 ```
-$ java -jar vlog4j.jar materialize
+$ java -jar rulewerk.jar materialize
 Missing required options [--rule-file=<ruleFiles>, --query=<queryStrings>]
-Usage: java -jar VLog4jClient.jar materialize [[--print-query-result-size]
+Usage: java -jar RulewerkClient.jar materialize [[--print-query-result-size]
        [--print-complete-query-result]] [[--save-query-results]
        [--output-query-result-directory=<outputQueryResultDirectory>]]
        [--chase-algorithm=<chaseAlgorithm>] [--log-file=<logFile>]
@@ -135,17 +135,17 @@ Execute the chase and store the literal's extensions
                                --save-query-results is true. "query-results" by
                                default.
       --print-complete-query-result
-                             Boolean. If true, Vlog4jClient will print the
+                             Boolean. If true, RulewerkClient will print the
                                query result in stdout. False by default.
       --print-query-result-size
-                             Boolean. If true, Vlog4jClient will print the size
+                             Boolean. If true, RulewerkClient will print the size
                                of the query result. True by default.
       --query=<queryStrings> Positive not-ground Literals to query after
-                               materialization in rls syntax. Vlog4jClient will
+                               materialization in rls syntax. RulewerkClient will
                                print the size of its extension
       --rule-file=<ruleFiles>
                              Rule file(s) in rls syntax
-      --save-query-results   Boolean. If true, Vlog4jClient will save the query
+      --save-query-results   Boolean. If true, RulewerkClient will save the query
                                result into --output-query-result-directory.
                                False by default.
       --timeout=<timeout>    Timeout in seconds. Infinite by default

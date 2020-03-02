@@ -1,7 +1,7 @@
-In this page we describe the rule syntax implemented in VLog4j in six examples that conform our [Doid Example](https://github.com/knowsys/vlog4j/blob/master/vlog4j-examples/src/main/data/input/doid.rls), presented in [VLog: A Rule Engine for Knowledge Graphs](https://iccl.inf.tu-dresden.de/web/Inproceedings3218/en).
+In this page we describe the rule syntax implemented in Rulewerk in six examples that conform our [Doid Example](https://github.com/knowsys/rulewerk/blob/master/rulewerk-examples/src/main/data/input/doid.rls), presented in [VLog: A Rule Engine for Knowledge Graphs](https://iccl.inf.tu-dresden.de/web/Inproceedings3218/en).
 
 See also:
-* The [VLog4j rule syntax grammar](https://github.com/knowsys/vlog4j/wiki/VLog4j-rule-syntax-grammar)
+* The [Rulewerk rule syntax grammar](https://github.com/knowsys/rulewerk/wiki/Rule-syntax-grammar)
 
 -----
 
@@ -19,7 +19,7 @@ Please note:
 -----
 
 Example 2. `@source` declarations
-VLog and VLog4j can integrate multiple data sources. This is done in VLog4j through `@source` declarations
+VLog and Rulewerk can integrate multiple data sources. This is done in Rulewerk through `@source` declarations
 ```
 @source doidTriple[3]: load-rdf("src/main/data/input/doid.nt.gz") .
 @source diseaseId[2]: sparql(wdqs:sparql, "disease,doid", "?disease wdt:P699 ?doid .") .
@@ -44,7 +44,7 @@ Please note:
 -----
 
 Example 3. Variables and Comments.
-Vlog4j rule syntax differentiate universally from existentially quantified variables.
+Rulewerk rule syntax differentiate universally from existentially quantified variables.
 ```
 % Combine recent death data (infer "unknown" cause if no cause given):
 deathCause(?X, ?Z) :- recentDeathsCause(?X, ?Z) .
@@ -64,7 +64,7 @@ hasDoid(?X) :- diseaseId(?X, ?DoidId) .
 
 -----
 Example 4. [IRIs](https://www.w3.org/TR/turtle/#sec-iri).
-Vlog4j rule syntax support IRIs as both: predicate names and constants
+Rulewerk rule syntax support IRIs as both: predicate names and constants
 ```
 % Relate DOID string ID (used on Wikidata) to DOID IRI (used in DOID ontology)
 doid(?Iri, ?DoidId) :- doidTriple(?Iri, <http://www.geneontology.org/formats/oboInOwl#id>,?DoidId) .
@@ -79,7 +79,7 @@ Please note:
 
 -----
 Example 5. RDF Literals.
-VLog4j rule syntax supports string literals, i.e. single and triple quoted and sigle-quoted strings.
+Rulewerk rule syntax supports string literals, i.e. single and triple quoted and sigle-quoted strings.
 ```
 cancerDisease(?Xdoid) :- diseaseHierarchy(?X, ?Y), doid(?Y, "DOID:162"), doid(?X, ?Xdoid) .
 ```
@@ -104,4 +104,4 @@ humansWhoDiedOfNoncancer(?X) :- deathCause(?X, ?Y), ~hasDoid(?Y) .
 ```
 Please note:
 * We use the prefix `~` to indicate that a Literal is negated.
-* All variables in negated literals have to be bound. If a variable can not be bounded, then VLog and VLog4j throw an exception.
+* All variables in negated literals have to be bound. If a variable can not be bound, then VLog and Rulewerk throw an exception.

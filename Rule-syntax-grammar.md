@@ -1,9 +1,9 @@
 ### Introduction
 
-This document defines a textual rule syntax, which is used as (one) input format in VLog4j to represent data sources, rules, and facts.
+This document defines a textual rule syntax, which is used as (one) input format in Rulewerk to represent data sources, rules, and facts.
 
 See also:
-* [VLog4j rule syntax by examples](https://github.com/knowsys/vlog4j/wiki/VLog4j-rule-syntax-by-examples), where we describe our [Doid Example](https://github.com/knowsys/vlog4j/blob/master/vlog4j-examples/src/main/data/input/doid.rls) in detail.
+* [Rulewerk rule syntax by examples](https://github.com/knowsys/rulewerk/wiki/Rule-syntax-by-examples), where we describe our [Doid Example](https://github.com/knowsys/rulewerk/blob/master/rulewerk-examples/src/main/data/input/doid.rls) in detail.
 
 
 ### Preliminaries from Logic
@@ -37,7 +37,7 @@ PREFIX                 ::= '@prefix' PNAME_NS?':' IRIREF '.'
 ```
 
 #### Source declarations
-Source declarations are used to declare in a simple and compact way different data sources in VLog4j.
+Source declarations are used to declare in a simple and compact way different data sources in Rulewerk.
 ```
 SOURCE ::= '@source' PREDICATENAME[INTEGER]: DATASOURCE '.'
 INTEGER ::= [1-9][0-9]*

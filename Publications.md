@@ -1,4 +1,4 @@
-The main publication on VLog4j is:
+The main publication on Rulewerk (formerly called VLog4j) is:
 
 * David Carral, Irina Dragoste, Larry González, Ceriel Jacobs, Markus Krötzsch, Jacopo Urbani:
 **[VLog: A Rule Engine for Knowledge Graphs](https://iccl.inf.tu-dresden.de/web/Inproceedings3218/en)**
@@ -9,7 +9,7 @@ The following publications cover specific topics:
 * (The VLog materialisation engine) Jacopo Urbani, Ceriel J.H. Jacobs, Markus Krötzsch: **<a href="https://www.aaai.org/ocs/index.php/AAAI/AAAI16/paper/view/12341">Column-oriented Datalog materialization for large knowledge graphs.</a>** In Dale Schuurmans, Michael P. Wellman, eds., _Proceedings of the 30th AAAI Conference on Artificial Intelligence_, 258-264, 2016. AAAI Press. <a href="https://iccl.inf.tu-dresden.de/web/Inproceedings3063/en">PDF + bibtex</a>
 
 * (Existential-rule reasoning in VLog)
-Jacopo Urbani, Markus Krötzsch, Ceriel Jacobs, Irina Dragoste, David Carral: 
+Jacopo Urbani, Markus Krötzsch, Ceriel Jacobs, Irina Dragoste, David Carral:
 **[Efficient Model Construction for Horn Logic with VLog](https://iccl.inf.tu-dresden.de/web/Article3046/en)**
 In Didier Galmiche, Stephan Schulz, Roberto Sebastiani, eds., _Proceedings of the 8th International Joint Conference on Automated Reasoning_ (IJCAR 2018), volume 10900 of LNCS, 680--688, 2018. Springer. <a href="https://iccl.inf.tu-dresden.de/web/Article3046/en">PDF + bibtex</a>
 
