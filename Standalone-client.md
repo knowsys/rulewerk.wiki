@@ -45,6 +45,127 @@ Available commands:
 For more information on any command, use @help [command name].
 rulewerk>
 ```
+### @help Command
+```
+rulewerk> @help help
+@help: print help on available commands
+Usage: @help [command name] .
+         command name: command to get detailed help for
+```
+### @load Command
+```
+rulewerk> @help load
+@load: load a knowledge base from file (in Rulewerk format, OWL, or RDF)
+Usage: @load [TASK] "file" [RDF predicate] .
+ TASK: optional; one of RULES (default), OWL, RDF:
+       RULES to load a knowledge base in Rulewerk rls format
+       OWL to load an OWL ontology and convert it to facts and rules
+       RDF to load an RDF document and convert it to facts
+ "file": path to the file to load, enclosed in quotes
+ RDF predicate: optional name of the predicate used for loading RDF
+                triples (default: TRIPLE); use ABOX to load triples
+                like OWL assertions, using unary and binary predicates
+```
+### @assert Command
+```
+rulewerk> @help assert
+@assert: add facts and rules to the knowledge base
+Usage: @assert (<fact or rule>)+ .
+ fact or rule: statement(s) to be added to the knowledge base
+Reasoning needs to be invoked after finishing addition of statements.
+```
+
+### @retract Command
+```
+@retract: remove facts and rules to the knowledge base
+Usage: @retract (<fact or rule>)+ .
+ fact or rule: statement(s) to be removed from the knowledge base, or a predicate declaration
+               of the form name[arity] to remove all facts for that predicate.
+Reasoning needs to be invoked after finishing the removal of statements.
+```
+
+### @addsource Command
+```
+rulewerk> @help addsource
+@addsource: define a new external data source for a predicate
+Usage: @addsource <predicateName>[<arity>]: <source declaration> .
+ <predicateName>[<arity>] : the name of the predicate and its arity
+ <source declaration> : a fact specifying a source declaration
+
+Note that every predicate can have multiple sources
+```
+
+### @delsource Command
+```
+rulewerk> @help delsource
+@delsource: remove one or all external data sources for a predicate
+Usage: @delsource <predicateName>[<arity>]: <source declartion> .
+ <predicateName>[<arity>] : the name of the predicate and its arity
+ <source declaration> (optional): a fact specifying a source declaration
+
+Note that every predicate can have multiple sources.
+```
+
+### @setprefix Command
+```
+rulewerk> @help setprefix
+@setprefix: set a prefix to abbreviate long IRIs (only affects future inputs)
+Usage: @setprefix <prefix>: <IRI> .
+```
+
+### @clear Command
+```
+rulewerk> @help clear
+@clear: discards (parts of) the knowledge base or computed inferences
+Usage: @clear TASK .
+ TASK: what to reset, possuble values:
+   ALL: empty knowledge base and completely reset reasoner
+   INF: reset reasoner to clear all loaded data and inferences
+   FACTS: remove all facts from knowledge base
+   RULES: remove all rules from knowledge base
+   DATASOURCES: remove all data source declarations from knowledge base
+   PREFIXES: undeclare all prefixes and base namespace
+```
+
+### @reason Command
+```
+rulewerk> @help reason
+@reason: load data and compute conclusions from knowledge base
+Usage: @reason .
+```
+
+### @query Command
+```
+rulewerk> @help query
+@query: print or export query results
+Usage: @query [COUNT] <query literal> [LIMIT <limit>] [EXPORTCSV <"file">] .
+ query literal: positive literal, possibly with ?queryVariables
+ limit: maximal number of results to be shown
+ "file": path to CSV file for exporting query results, enclosed in quotes
+```
+
+### @export Command
+```
+rulewerk> @help export
+@export: export knowledgebase or inferences to a Rulewerk file
+Usage: @export TASK "file" .
+ TASK: what to export; can be KB or INFERENCES
+ "file": path to export file (suggested extension: .rls), enclosed in quotes
+```
+
+### @showkb Command
+```
+rulewerk> @help showkb
+@showkb: displays the content of the knowledge base
+Usage: @showkb .
+```
+
+### @exit Command
+```
+rulewerk> @help exit
+@exit: exit Rulewerk shell
+Usage: @exit .
+```
 
 # Rulewerk Command-Line Client
 
