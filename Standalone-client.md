@@ -1,7 +1,54 @@
 ### Features
-Rulewerk standalone client is a command line tool that executes full materialization of a knowledge base, using just our [rule syntax](https://github.com/knowsys/rulewerk/wiki/Rule-syntax-grammar)
+Rulewerk standalone client jar allows interacting with Rulewerk via the command line, using just our [rule syntax](https://github.com/knowsys/rulewerk/wiki/Rule-syntax-grammar)
+It provides:
+* an  [**interactive shell**](https://github.com/knowsys/rulewerk/wiki/Standalone-client/_edit#rulewerk-interactive-shell) for interacting with a knowledge base and a reasoner
+* a [**command-line client**](https://github.com/knowsys/rulewerk/wiki/Standalone-client/_edit#rulewerk-command-line-client) for knowledge base materialization and querying
 
-Given a program and one or more queries, Rulewerk standalone client can:
+
+
+### Compilation
+
+After cloning or downloading the repository, the standalone  client jar may be build by invoking `mvn package` with the `client` profile:
+```
+$ git clone https://github.com/knowsys/rulewerk.git
+$ cd rulewerk
+$ mvn package -Pclient
+```
+This generates the standalone cliet jar file `rulewerk-client/target/standalone-rulewerk-client-0.8.0-SNAPSHOT.jar`.
+
+# Rulewerk Interactive Shell
+The shell is used for interacting with Rulewerk via a series of commands. This way, a user can iteratively load statements into a knowledge base, materialize, query, etc.
+Running the standalone client jar without arguments (or with argument `shell`) launches the interactive shell.
+
+```
+$ java -jar standalone-rulewerk-client-0.7.0.jar
+
+Welcome to the Rulewerk interactive shell.
+For further information, type @help. To quit, type @exit.
+
+rulewerk> help
+Available commands:
+ @help      : print help on available commands
+ @load      : load a knowledge base from file (in Rulewerk format, OWL, or RDF)
+ @assert    : add facts and rules to the knowledge base
+ @retract   : remove facts and rules to the knowledge base
+ @addsource : define a new external data source for a predicate
+ @delsource : remove one or all external data sources for a predicate
+ @setprefix : set a prefix to abbreviate long IRIs (only affects future inputs)
+ @clear     : discards (parts of) the knowledge base or computed inferences
+ @reason    : load data and compute conclusions from knowledge base
+ @query     : print or export query results
+ @export    : export knowledgebase or inferences to a Rulewerk file
+ @showkb    : displays the content of the knowledge base
+ @exit      : exit Rulewerk shell
+
+For more information on any command, use @help [command name].
+rulewerk>
+```
+
+# Rulewerk Command-Line Client
+
+Given a program and one or more queries, <b>Rulewerk Command-Line Client<b> can:
 * print the query result (or only its size) in the standard output.
 * save the query results into a directory.
 
@@ -20,19 +67,6 @@ Optional parameters:
 * `--rule-file=<ruleFiles>`: Rule file(s) in rls syntax
 * `--save-query-results`: Boolean. If true, RulewerkClient will save the query result into `--output-query-result-directory`. False by default
 * `--timeout=<timeout>`: Timeout in seconds. Infinite by default
-
-
-
-
-### Compilation
-
-After cloning or downloading the repository, the client jar may be build by invoking `mvn package` with the `client` profile:
-```
-$ git clone https://github.com/knowsys/rulewerk.git
-$ cd rulewerk
-$ mvn package -Pclient
-```
-This generates the file `rulewerk-client/target/standalone-rulewerk-client-0.6.0-SNAPSHOT.jar`
 
 ### Prepare the environment
 Let's assume that we have a directory called `doid-example` where we store (1) our Rulewerk command line tool renamed to `rulewerk.jar`, (2) an RDF file, and a rule file in our [syntax](https://github.com/knowsys/rulewerk/wiki/Rule-syntax-grammar).
