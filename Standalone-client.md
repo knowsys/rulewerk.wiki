@@ -14,7 +14,7 @@ $ git clone https://github.com/knowsys/rulewerk.git
 $ cd rulewerk
 $ mvn package -Pclient
 ```
-This generates the standalone cliet jar file `rulewerk-client/target/standalone-rulewerk-client-0.8.0-SNAPSHOT.jar`.
+This generates the standalone clinet jar file `rulewerk-client/target/standalone-rulewerk-client-0.8.0-SNAPSHOT.jar`.
 
 # Rulewerk Interactive Shell
 The shell is used for interacting with Rulewerk via a series of commands. This way, a user can iteratively load statements into a knowledge base, materialize, query, etc.
