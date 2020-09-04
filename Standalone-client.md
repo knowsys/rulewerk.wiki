@@ -1,5 +1,5 @@
 ### Features
-Rulewerk standalone client jar allows interacting with Rulewerk via the command line, using just our [rule syntax](https://github.com/knowsys/rulewerk/wiki/Rule-syntax-grammar)
+Rulewerk standalone client jar allows interacting with Rulewerk via the command line, using our [rule syntax](https://github.com/knowsys/rulewerk/wiki/Rule-syntax-grammar).
 It provides:
 * an  [**interactive shell**](https://github.com/knowsys/rulewerk/wiki/Standalone-client/#rulewerk-interactive-shell) for interacting with a knowledge base and a reasoner
 * a [**command-line client**](https://github.com/knowsys/rulewerk/wiki/Standalone-client/#rulewerk-command-line-client) for knowledge base materialization and querying
