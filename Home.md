@@ -1,5 +1,5 @@
 Rulewerk is a toolkit for using rules for knowledge modelling, data integration, and declarative computing.
-It integrates the rule engine [VLog](https://github.com/karmaresearch/vlog) with many high-level features for knowledge base management and rule manipulation.
+It integrates the rule engine [VLog](https://github.com/karmaresearch/vlog) with many high-level features for knowledge base management and rule manipulation. You can contact developers and other users about usage and or development on our [support channel](https://matrix.to/#/#rulewerk-support:tu-dresden.de).
 
 ### Usage
 
