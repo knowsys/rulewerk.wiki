@@ -6,11 +6,14 @@ pushed to
 
 ### Overview
 
-The workflow is described in
-[.github/workflows/tests.yml](https://github.com/knowsys/rulewerk/blob/master/.github/workflows/tests.yml). It
-uses the `checkout` action to obtain the current source code, and the
-`install-nix` and `cachix-action` actions to install the `nix` package
-manager, as well as set up the
+We use two workflows,
+[.github/workflows/unit-tests.yml](https://github.com/knowsys/rulewerk/blob/master/.github/workflows/unit-tests.yml)
+for unit tests, and
+[.github/workflows/integration-tests.yml](https://github.com/knowsys/rulewerk/blob/master/.github/workflows/integration-tests.yml). Essentially,
+they differ only in the `mvn` targets they run. Apart from that, they
+both use the `checkout` action to obtain the current source code, and
+the `install-nix` and `cachix-action` actions to install the `nix`
+package manager, as well as set up the
 [cachix](https://app.cachix.org/cache/knowsys) binary cache. Then,
 before running the tests, information on the commit being built is
 written to environment variables, so it can be passed on to the
@@ -18,9 +21,11 @@ written to environment variables, so it can be passed on to the
 information. This largely follows this
 [approach](https://nix.dev/tutorials/continuous-integration-github-actions.html). The
 `nix-shell` environment that the test are run in is declared in
-[shell.nix](https://github.com/knowsys/rulewerk/blob/master/shell.nix),
+[flake.nix](https://github.com/knowsys/rulewerk/blob/master/flake.nix#L36),
 which specifies dependencies on maven, the JDK, and the VLog library,
-registers the latter with maven, and installs any Java dependencies.
+registers the latter with maven, and installs any Java dependencies. A
+[nix flake](https://nixos.wiki/wiki/Flakes) is used to pin all
+dependencies to known versions.
 
 ### Building VLog
 
@@ -39,18 +44,11 @@ the system.
 #### Testing locally
 
 Having installed
-[Nix](https://nixos.org/download.html#nix-verify-installation)
-locally, run `nix-build` from the
-[vlog](https://github.com/knowsys/rulewerk/tree/master/vlog)
-directory. This might take some time, but should create (links to)
-directories named `result`, `result-2`, and `result-3`, containing the
-binaries built for [KOGNAC](https://github.com/karmaresearch/kognac),
-[Trident](https://github.com/karmaresearch/trident/), and
-[VLog](https://github.com/karmaresearch/vlog/), respectively. Run
-`nix-shell` from the [top-level
-directory](https://github.com/knowsys/rulewerk/tree/master/) to get a
-shell session that has a maven repository with the VLog java library
-and all dependencies installed.
+[Nix](https://nixos.org/download.html#nix-verify-installation) and
+enabled [flake support](https://nixos.wiki/wiki/Flakes) locally, run
+`nix run .#rulewerk` to run the rulewerk client, or `nix develop` to
+enter a shell environment that has a maven repository with the VLog
+java library and all dependencies installed.
 
 #### Updating to a new VLog version
 
@@ -73,16 +71,10 @@ also be necessary to update the files referenced in the `patches = [ …
 ### Caching
 
 Caching is provided by the
-[cachix](https://app.cachix.org/cache/knowsys) binary cache, which
-automatically caches all built Nix artefacts.
-
-#### Updating to a new JDK version
-
-The JDK version is specified in
-[vlog/default.nix](https://github.com/knowsys/rulewerk/blob/master/vlog/default.nix),
-where `jdk = pkgs.jdk8_headless;` imports the headless version of the
-Java 8 JDK from [Nixpkgs](https://github.com/NixOS/nixpkgs). To update
-to, e.g., Java 11, change this line to `jdk = pkgs.jdk11_headless;`.
+[cachix](https://app.cachix.org/cache/knowsys-rulewerk) binary cache,
+which automatically caches all built Nix artefacts. If you build
+locally, use `cachix use rulewerk-knowledge` to substitute cached
+build artifacts (such as the dependencies), if present.
 
 ### Coverage
 
@@ -99,19 +91,55 @@ as a dependency of the `coverage` module. Coverage information is
 pushed to [coveralls.io](https://coveralls.io/github/knowsys/rulewerk)
 by the `coveralls-maven-plugin`.
 
+### Updating
+#### Updating VLog, trident, or kognac
+VLog, trident, and kognac are pinned to specific git commits in
+[nix/pkgs/vlog/default.nix](https://github.com/knowsys/rulewerk/blob/master/nix/pkgs/vlog/default.nix#L17),
+[nix/pkgs/trident/default.nix](https://github.com/knowsys/rulewerk/blob/master/nix/pkgs/trident/default.nix#L13),
+and
+[nix/pkgs/kognac/default.nix](https://github.com/knowsys/rulewerk/blob/master/nix/pkgs/kognac/default.nix#L13),
+respectively. This is required to achieve a deterministic build. In
+general, the versions used should be the target we plan to release
+against: either the latest release, or the most recent commit, if we
+plan to release in sync with VLog. To update, replace the `rev`
+attribute with the commit hash (you can also use the name of a git tag
+here), and update the `sha256` hash accordingly. You can obtain the
+correct `sha256` hash using
+(nix-prefetch-git)[https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/fetchgit/nix-prefetch-git].
+
+#### Updating maven dependencies
+Maven dependencies for rulewerk are pinned by using a fixed
+`rulewerk-dependencies` derivation in
+[nix/pkgs/rulewerk/dependencies.nix](https://github.com/knowsys/rulewerk/blob/master/nix/pkgs/rulewerk/dependencies.nix). Should
+maven dependencies change, this will be reflected in the `outputHash`
+[attribute](https://github.com/knowsys/rulewerk/blob/master/nix/pkgs/rulewerk/dependencies.nix#39),
+which will then need to be updated.
+
+#### Updating other dependencies
+Use a [flake-enabled nix](https://nixos.wiki/wiki/Flakes) to run `nix
+flake update`. This will update all flake inputs, particularly
+`nixpkgs`, which will be used to satisfy system-level dependencies
+such as zlib, the JDK, and maven. Make sure to commit the new
+`flake.lock`.
+
+#### Updating to a new JDK version
+The JDK version is specified using the `getJdk` function in
+[flake.nix](https://github.com/knowsys/rulewerk/blob/master/flake.nix),
+where `let getJdk = pkgs: pkgs.jdk8_headless;` uses the headless
+version of the Java 8 JDK from
+[nixpkgs](https://github.com/NixOS/nixpkgs). To update to, e.g., Java
+11, change this line to `let getJdk = pkgs: pkgs.jdk11_headless;`.
+
 ### TODOs
 
-While already working, the process can still be improved:
-* Cache maven dependencies: Currently, the build process runs
-   completely inside an ephemeral `nix-shell`, starting from an empty
-   maven repository. Consequentially, all project dependencies are
-   downloaded for each build. Building a repository containing all
-   dependencies with `nix-build` would allow those artifacts to be
-   cached and thus significantly speed up testing. A possible way to
-   achieve this might be
-   [mvn2nix](https://github.com/fzakaria/mvn2nix). This might require
-   additional steps when upgrading dependencies, since versions will
-   need to be pinned to achieve determinism.
+While already working, the process can still be improved:reproducible-build-maven-plugin
+* The `jvlog.jar` contains timestamps and is thus, generally, not a
+  deterministic output. This is currently worked around by running
+  `reproducible-build-maven-plugin` in the `initialize` profile. It
+  would be better to move this upstream to the VLog build.
 * Although `nix` is available for, e.g., macOS, the packages have only
    been tested on Linux and might require adaption to successfully
    build there.
+* It would be nice to add a flake output for the javadoc.
+* For building against unstable VLog, it would be nice to have a
+  system to automatically bump the hashes as necessary.
