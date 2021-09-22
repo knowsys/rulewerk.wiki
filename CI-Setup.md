@@ -50,24 +50,6 @@ enabled [flake support](https://nixos.wiki/wiki/Flakes) locally, run
 enter a shell environment that has a maven repository with the VLog
 java library and all dependencies installed.
 
-#### Updating to a new VLog version
-
-To ensure determinism, the versions of
-[KOGNAC](https://github.com/karmaresearch/kognac),
-[Trident](https://github.com/karmaresearch/trident/), and
-[VLog](https://github.com/karmaresearch/vlog/) used are pinned to
-specific git commits. These commits, along with their hashes, are
-specified in
-[vlog/kognac.nix](https://github.com/knowsys/rulewerk/blob/master/vlog/kognac.nix),
-[vlog/trident.nix](https://github.com/knowsys/rulewerk/blob/master/vlog/trident.nix),
-and
-[vlog/vlog.nix](https://github.com/knowsys/rulewerk/blob/master/vlog/vlog.nix),
-respectively. To update to a new version, change the `rev = "…";` and
-`sha256 = "…";` lines in the `pkgs.fetchgit` calls in those files. To
-compute the sha256 hashes, you can use `nix-prefetch-git`. It might
-also be necessary to update the files referenced in the `patches = [ …
-];` line, should the `CMakeLists.txt` of these projects change.
-
 ### Caching
 
 Caching is provided by the
@@ -105,7 +87,10 @@ plan to release in sync with VLog. To update, replace the `rev`
 attribute with the commit hash (you can also use the name of a git tag
 here), and update the `sha256` hash accordingly. You can obtain the
 correct `sha256` hash using
-(nix-prefetch-git)[https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/fetchgit/nix-prefetch-git].
+[nix-prefetch-git](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/fetchgit/nix-prefetch-git).
+It might also be necessary to update the files referenced in the
+`patches = [ …  ];` line, should the `CMakeLists.txt` of these
+projects change.
 
 #### Updating maven dependencies
 Maven dependencies for rulewerk are pinned by using a fixed
