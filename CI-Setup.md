@@ -96,9 +96,13 @@ projects change.
 Maven dependencies for rulewerk are pinned by using a fixed
 `rulewerk-dependencies` derivation in
 [nix/pkgs/rulewerk/dependencies.nix](https://github.com/knowsys/rulewerk/blob/master/nix/pkgs/rulewerk/dependencies.nix). Should
-maven dependencies change, this will be reflected in the `outputHash`
+maven dependencies (except for `jvlog.jar`, which is taken directly
+from the VLog derivation) change, this will be reflected in the
+`outputHash`
 [attribute](https://github.com/knowsys/rulewerk/blob/master/nix/pkgs/rulewerk/dependencies.nix#39),
-which will then need to be updated.
+which will then need to be updated. Note that, unless the hash is
+updated, the CI will continue to use the cached version with the
+matching hash.
 
 #### Updating other dependencies
 Use a [flake-enabled nix](https://nixos.wiki/wiki/Flakes) to run `nix
@@ -117,7 +121,7 @@ version of the Java 8 JDK from
 
 ### TODOs
 
-While already working, the process can still be improved:reproducible-build-maven-plugin
+While already working, the process can still be improved:
 * The `jvlog.jar` contains timestamps and is thus, generally, not a
   deterministic output. This is currently worked around by running
   `reproducible-build-maven-plugin` in the `initialize` profile. It
