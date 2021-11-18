@@ -6,18 +6,19 @@ pushed to
 
 ### Overview
 
-We use two workflows,
-[.github/workflows/unit-tests.yml](https://github.com/knowsys/rulewerk/blob/master/.github/workflows/unit-tests.yml)
-for unit tests, and
-[.github/workflows/integration-tests.yml](https://github.com/knowsys/rulewerk/blob/master/.github/workflows/integration-tests.yml). Essentially,
-they differ only in the `mvn` targets they run. Apart from that, they
-both use the `checkout` action to obtain the current source code, and
-the `install-nix` and `cachix-action` actions to install the `nix`
-package manager, as well as set up the
-[cachix](https://app.cachix.org/cache/knowsys) binary cache. Then,
-before running the tests, information on the commit being built is
-written to environment variables, so it can be passed on to the
-`coveralls:report` goal for submitting the code coverage
+We use a single workflow,
+[.github/workflows/tests.yml](https://github.com/knowsys/rulewerk/blob/master/.github/workflows/tests.yml)
+to run unit tests and integration tests. Both jobs are quite similar,
+with the integration tests using a `needs: unit-tests` dependency to
+ensure they run only when unit tests complete
+successfully. Essentially, the jobs differ only in the `mvn` targets
+they run. Apart from that, they both use the `checkout` action to
+obtain the current source code, and the `install-nix` and
+`cachix-action` actions to install the `nix` package manager, as well
+as set up the [cachix](https://app.cachix.org/cache/knowsys) binary
+cache. Then, before running the tests, information on the commit being
+built is written to environment variables, so it can be passed on to
+the `coveralls:report` goal for submitting the code coverage
 information. This largely follows this
 [approach](https://nix.dev/tutorials/continuous-integration-github-actions.html). The
 `nix-shell` environment that the test are run in is declared in
