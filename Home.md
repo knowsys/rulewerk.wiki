@@ -15,6 +15,7 @@ The [rule language](https://github.com/knowsys/rulewerk/wiki/Rule-syntax-grammar
 * Diverse data sources, including dynamic integration of results from SPARQL endpoints
 
 Rulewerk provides reasoning and query answering capabilities for this language.
+Besides the [grammar description](https://github.com/knowsys/rulewerk/wiki/Rule-syntax-by-examples), we provide a few [examples](https://github.com/knowsys/rulewerk/wiki/Rule-syntax-by-examples) of the main language features.
 
 ### Data integration
 
