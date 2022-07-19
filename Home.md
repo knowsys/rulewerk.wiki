@@ -9,7 +9,7 @@ Rulewerk can be used in two ways:
 
 ### Rule language
 
-The rule language supported by Rulewerk is an extension of Datalog rule with several useful features:
+The [rule language](https://github.com/knowsys/rulewerk/wiki/Rule-syntax-grammar) supported by Rulewerk (or the _Rulewerk_ language) is an extension of Datalog rule with several useful features:
 * Stratified (i.e., non-recursive) negation
 * Existential quantifiers in rule heads (value invention)
 * Diverse data sources, including dynamic integration of results from SPARQL endpoints
