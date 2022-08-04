@@ -20,7 +20,7 @@ Besides the [grammar description](https://github.com/knowsys/rulewerk/wiki/Rule-
 ### Data integration
 
 Rules and facts can be loaded from a variety of sources:
-* The native [**Rulewerk language syntax (RLS)**](https://github.com/knowsys/rulewerk/wiki/Rule-syntax-grammar) supports the definition of rules, facts, and external data sources
+* The native [**Rulewerk language syntax**](https://github.com/knowsys/rulewerk/wiki/Rule-syntax-grammar) supports the definition of rules, facts, and external data sources
 * Knowledge bases in the **DLGP format** of the [Graal rule library](https://graphik-team.github.io/graal/) can be loaded
 * Rulewerk can convert many **OWL ontologies** into equivalent rules, e.g., for query answering over OWL
 * Data can be retrieved from **RDF** and **CSV** files
