@@ -7,9 +7,9 @@ Rulewerk can be used in two ways:
 * As a [Java library](https://github.com/knowsys/rulewerk/wiki/Using-Rulewerk-via-Maven) in your own programming projects
 * As a [stand-alone client](https://github.com/knowsys/rulewerk/wiki/Standalone-client) application (experimental)
 
-### Rule language
+### RLS Rule language
 
-The [rule language](https://github.com/knowsys/rulewerk/wiki/Rule-syntax-grammar) supported by Rulewerk (or the _Rulewerk_ language) is an extension of Datalog rule with several useful features:
+The [RLS rule language](https://github.com/knowsys/rulewerk/wiki/Rule-syntax-grammar) supported by Rulewerk (or **RLS**, the _Rulewerk_ language) is an extension of Datalog rule with several useful features:
 * Stratified (i.e., non-recursive) negation
 * Existential quantifiers in rule heads (value invention)
 * Diverse data sources, including dynamic integration of results from SPARQL endpoints
@@ -20,7 +20,7 @@ Besides the [grammar description](https://github.com/knowsys/rulewerk/wiki/Rule-
 ### Data integration
 
 Rules and facts can be loaded from a variety of sources:
-* The native **RLS syntax** of Rulewerk supports the definition of rules, facts, and external data sources
+* The native [**RLS syntax**](https://github.com/knowsys/rulewerk/wiki/Rule-syntax-grammar) of Rulewerk supports the definition of rules, facts, and external data sources
 * Knowledge bases in the **DLGP format** of the [Graal rule library](https://graphik-team.github.io/graal/) can be loaded
 * Rulewerk can convert many **OWL ontologies** into equivalent rules, e.g., for query answering over OWL
 * Data can be retrieved from **RDF** and **CSV** files
