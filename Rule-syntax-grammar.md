@@ -7,7 +7,7 @@ See also:
 
 
 ### Preliminaries from Logic
-Term, (existential and universal) Variable, (Ground) Term, (Ground) Atom, (we avoid the word Literal to avoid confusion with RDFLiterals), Fact, and Rule are defined as usual. We refer the user to the books [Foundations of Databases](http://webdam.inria.fr/Alice/), and  [Logic for Computer Science](https://dl.acm.org/citation.cfm?id=2842838) for standard definitions and semantics.
+Term, (existential and universal) Variable, (Ground) Term, (Ground) Atom, (we avoid the word Literal to avoid confusion with [RDFLiteral](https://www.w3.org/TR/turtle/#grammar-production-RDFLiteral)s), Fact, and Rule are defined as usual. We refer the user to the books [Foundations of Databases](http://webdam.inria.fr/Alice/), and  [Logic for Computer Science](https://dl.acm.org/citation.cfm?id=2842838) for standard definitions and semantics.
 
 ### Preliminaries from the Semantic Web
 We use [IRIREF](https://www.w3.org/TR/turtle/#grammar-production-IRIREF) (without [UCHAR](https://www.w3.org/TR/turtle/#grammar-production-UCHAR) characters at the moment), [PrefixedName](https://www.w3.org/TR/turtle/#grammar-production-PrefixedName), and [PNAME_NS](https://www.w3.org/TR/turtle/#grammar-production-PNAME_NS) definitions from [RDF Turtle 1.1](https://www.w3.org/TR/turtle). Note that these correspond to [IRI_REF](https://www.w3.org/TR/rdf-sparql-query/#rIRI_REF), [PrefixedName](https://www.w3.org/TR/rdf-sparql-query/#rPrefixedName), and [PNAME_NS](https://www.w3.org/TR/rdf-sparql-query/#rPNAME_NS) from [SPARQL Query Language for RDF](https://www.w3.org/TR/rdf-sparql-query/) respectively. PrefixedNames are resolved following the [Internationalized Resource Identifiers (IRIs)](https://www.ietf.org/rfc/rfc3987.txt) protocol.
@@ -57,7 +57,7 @@ STATEMENT              ::= FACT | RULE
 ```
 
 #### FACT
-A ```FACT``` is composed by a ```PREDICATENAME``` and a list of one or more ```GROUNDTERM```s. A ```PREDICATENAME``` can be an ```IRI``` or a ```PREDNAME```. A ```PREDNAME``` is any alphanumeric character that starts with a letter. A ```GROUNDTERM``` is a ```IRI```, ```NumericLiteral```, or ```RDFLiteral```
+A ```FACT``` is composed by a ```PREDICATENAME``` and a list of one or more ```GROUNDTERM```s. A ```PREDICATENAME``` can be an ```IRI``` or a ```PREDNAME```. A ```PREDNAME``` is any alphanumeric character that starts with a letter. A ```GROUNDTERM``` is a ```IRI```, ```NumericLiteral```, or [```RDFLiteral```](https://www.w3.org/TR/turtle/#grammar-production-RDFLiteral)
 
 ```
 FACT                   ::= PREDICATENAME '(' GROUNDTERMS ')' '.'
