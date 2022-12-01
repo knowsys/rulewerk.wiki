@@ -91,7 +91,7 @@ attribute with the commit hash (you can also use the name of a git tag
 here), and update the `sha256` hash accordingly. You can obtain the
 correct `sha256` hash using
 [nix-prefetch-git](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/fetchgit/nix-prefetch-git) on a nixOS machine.
-(Alternatively, but not recommended, one can obtain the correct `sha256` by updating the `rev` value, and changing one character in the old `sha256` value. The CI build will fail with `error: hash mismatch` because of the incorrect `sha256` value, and the correct has will be given in the error message of the build, as `got:    sha256-[correct_sha256]`.)
+(Alternatively, but not recommended, one can obtain the correct `sha256` by updating the `rev` value, and changing one character in the old `sha256` value. The CI build will fail with `error: hash mismatch` because of the incorrect `sha256` value, and the correct hash will be given in the error message of the build, as `got:    sha256-[correct_sha256]`.)
 It might also be necessary to update the files referenced in the
 `patches = [ …  ];` line, should the `CMakeLists.txt` of these
 projects change.
