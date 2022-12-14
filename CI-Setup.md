@@ -6,11 +6,15 @@ pushed to
 
 ### Overview
 
-We use a single workflow,
+We use two workflows,
 [.github/workflows/tests.yml](https://github.com/knowsys/rulewerk/blob/master/.github/workflows/tests.yml)
-to run unit tests and integration tests. Both jobs are quite similar,
-with the integration tests using a `needs: unit-tests` dependency to
-ensure they run only when unit tests complete
+and
+[.github/workflows/vlog-tests.yml](https://github.com/knowsys/rulewerk/blob/master/.github/workflows/vlog-tests.yml)
+to run unit tests and integration tests. VLog integration tests are
+separated to allow those to fail, while still keeping the build green
+(e.g., when testing for known upstream bugs in VLog). Both jobs are
+quite similar, with the integration tests using a `needs: unit-tests`
+dependency to ensure they run only when unit tests complete
 successfully. Essentially, the jobs differ only in the `mvn` targets
 they run. Apart from that, they both use the `checkout` action to
 obtain the current source code, and the `install-nix` and
@@ -86,27 +90,31 @@ general, the versions used should be the target we plan to release
 against: either the latest release, or the most recent commit, if we
 plan to release in sync with VLog. 
 
-To update, replace the `rev`
-attribute with the commit hash (you can also use the name of a git tag
-here), and update the `sha256` hash accordingly. You can obtain the
-correct `sha256` hash using
-[nix-prefetch-git](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/fetchgit/nix-prefetch-git) on a nixOS machine.
-(Alternatively, but not recommended, one can obtain the correct `sha256` by updating the `rev` value, and changing one character in the old `sha256` value. The CI build will fail with `error: hash mismatch` because of the incorrect `sha256` value, and the correct hash will be given in the error message of the build, as `got:    sha256-[correct_sha256]`.)
-It might also be necessary to update the files referenced in the
-`patches = [ …  ];` line, should the `CMakeLists.txt` of these
-projects change.
+To update, replace the `rev` attribute with the commit hash (you can
+also use the name of a git tag here), and update the `sha256` hash
+accordingly. You can obtain the correct `sha256` hash using
+`nix-prefetch-github --nix karmaresearch <repository>` on a NixOS
+machine.  (Alternatively, but not recommended, one can obtain the
+correct `sha256` by updating the `rev` value, and changing one
+character in the old `sha256` value. The CI build will fail with
+`error: hash mismatch` because of the incorrect `sha256` value, and
+the correct hash will be given in the error message of the build, as
+`got: sha256-[correct_sha256]`.) It might also be necessary to update
+the files referenced in the `patches = [ …  ];` line, should the
+`CMakeLists.txt` of these projects change.
 
 #### Updating maven dependencies
-Maven dependencies for rulewerk are pinned by using a fixed
-`rulewerk-dependencies` derivation in
-[nix/pkgs/rulewerk/dependencies.nix](https://github.com/knowsys/rulewerk/blob/master/nix/pkgs/rulewerk/dependencies.nix). Should
+Maven dependencies for rulewerk are pinned using the
+[mvn2nix](https://github.com/fzakaria/mvn2nix), which writes version
+information into
+[mvn2nix-lock.json](https://github.com/knowsys/rulewerk/blob/master/mvn2nix-lock.json). Should
 maven dependencies (except for `jvlog.jar`, which is taken directly
-from the VLog derivation) change, this will be reflected in the
-`outputHash`
-[attribute](https://github.com/knowsys/rulewerk/blob/master/nix/pkgs/rulewerk/dependencies.nix#39),
-which will then need to be updated. Note that, unless the hash is
-updated, the CI will continue to use the cached version with the
-matching hash.
+from the VLog derivation) change, this `mvn2nix-lock.json` file will
+need to be updated. This can be done by running `nix run
+.#mvn2nix`. There is also a [Github workflow](https://github.com/knowsys/rulewerk/blob/master/.github/workflows/update-mvn2nix-lock.yaml) to automatically
+create pull requests with updated `mvn2nix-lock.json` on changes to
+any of the `pom.xml` files. Make sure to commit the new
+`mvn2nix-lock.json`.
 
 #### Updating other dependencies
 Use a [flake-enabled nix](https://nixos.wiki/wiki/Flakes) to run `nix
@@ -126,10 +134,6 @@ version of the Java 8 JDK from
 ### TODOs
 
 While already working, the process can still be improved:
-* The `jvlog.jar` contains timestamps and is thus, generally, not a
-  deterministic output. This is currently worked around by running
-  `reproducible-build-maven-plugin` in the `initialize` profile. It
-  would be better to move this upstream to the VLog build.
 * Although `nix` is available for, e.g., macOS, the packages have only
    been tested on Linux and might require adaption to successfully
    build there.
